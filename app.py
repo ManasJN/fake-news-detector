@@ -1,12 +1,16 @@
 import streamlit as st
 import joblib
+import os
 from predict import predict_news
 from data_preprocessing import load_vectorizer
 
-# Load model and vectorizer
-MODEL_PATH = "models/logistic_regression.pkl"
-VECTORIZER_PATH = "models/tfidf_vectorizer.pkl"
+# Get base directory (important for Streamlit Cloud)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
+MODEL_PATH = os.path.join(BASE_DIR, "logistic_regression.pkl")
+VECTORIZER_PATH = os.path.join(BASE_DIR, "tfidf_vectorizer.pkl")
+
+# Load model and vectorizer
 model = joblib.load(MODEL_PATH)
 vectorizer = load_vectorizer(VECTORIZER_PATH)
 
